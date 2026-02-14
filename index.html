@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carta de San Valentín 💌</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap');
+        .cursive {
+            font-family: 'Dancing Script', cursive;
+        }
+        .heart-beat {
+            animation: beat 1.2s ease infinite;
+        }
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            40% { transform: scale(1); }
+            60% { transform: scale(1.08); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-red-100 via-pink-100 to-rose-100 min-h-screen flex items-center justify-center p-4">
+
+    <!-- Contenedor principal -->
+    <div class="max-w-2xl w-full">
+        
+        <!-- Tarjeta interactiva -->
+        <div class="bg-white/90 backdrop-blur-sm rounded-2xl shadow-2xl p-8 border-2 border-red-200 transform transition-all duration-500 hover:scale-105">
+            
+            <!-- Encabezado con corazones animados -->
+            <div class="text-center mb-8">
+                <div class="flex justify-center space-x-2 mb-4">
+                    <span class="heart-beat text-4xl">❤️</span>
+                    <span class="heart-beat text-4xl delay-100">💖</span>
+                    <span class="heart-beat text-4xl delay-200">💝</span>
+                </div>
+                <h1 class="text-4xl md:text-5xl cursive text-red-600 font-bold mb-2">
+                    Para mi chula
+                </h1>
+                <div class="h-1 w-24 bg-gradient-to-r from-red-400 to-pink-400 mx-auto rounded-full"></div>
+            </div>
+
+            <!-- Contenido de la carta -->
+            <div class="space-y-6 text-gray-700" id="cartaContent">
+                <p class="text-lg leading-relaxed">
+                    <span class="text-2xl text-red-500 font-bold cursive">M</span>i chula
+                </p>
+                
+                <p class="text-lg leading-relaxed text-justify">
+                    Me aguito el no poder estar hoy ahí contigo. No te imaginas las ganas que tengo de simplemente estar cerca, de escucharte o de compartir cualquier tontería del día a día. Me falta algo cuando no estás, y hoy esa sensación me pesa un poquito más de lo normal.
+                    Pero, más allá de que me hagas falta hoy, quería aprovechar este momento para decirte algo que tengo muy claro: <strong>te quiero de verdad</strong>. No es algo pasajero ni algo que diga a la ligera.
+                    Cuando pienso en el futuro, quiero todo contigo. Quiero los días buenos, los días difíciles, las risas de madrugada y hasta los silencios cómodos. Me encanta quién soy cuando estoy contigo y me emociona pensar en todo lo que podemos construir juntos. Eres mi persona favorita y quería que lo supieras, sin filtros y con todo el corazón.
+                </p>
+
+                <div class="bg-pink-50 p-6 rounded-xl border-l-4 border-red-400 italic">
+                    <p class="text-gray-600">
+                        "Me encantan tus ojos y esa mirada que tienes, eres simplemente hermosa. <br> También me fascina tu vocesita, es algo que disfruto escuchar a cada momento. Tienes un corazón muy bonito y admiro lo dedicada que eres con todo lo que haces. 
+                        Sobre todo, me gusta mucho tu forma de ser. Y aunque siempre te ando diciendo que me regañas, la verdad es que me gusta que lo hagas, porque siento que realmente te intereso y que te preocupas por mí."
+                    </p>
+                </div>
+
+                <p class="text-lg leading-relaxed text-justify">
+                   Gracias por permitirme entrar en tu vida. Sé que no fue fácil, que tenías miedo y que al principio todo fue un poco complicado, pero créeme que la espera valió completamente la pena. Hoy lo que más quiero es que conmigo te sientas segura, protegida y en paz.
+                </p>
+
+                <!-- Botones interactivos -->
+                <div class="flex flex-wrap gap-3 justify-center mt-8">
+                    <button onclick="mostrarSorpresa()" 
+                            class="bg-gradient-to-r from-red-400 to-pink-400 hover:from-red-500 hover:to-pink-500 text-white font-semibold py-3 px-6 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg">
+                        Haz clic para una sorpresa
+                    </button>
+                </div>
+
+                <!-- Mensaje sorpresa (oculto inicialmente) -->
+                <div id="mensajeSorpresa" class="hidden mt-6 p-4 bg-yellow-100 rounded-lg text-center animate-bounce">
+                    <p class="text-yellow-800 font-bold text-xl">
+                        ¡TE QUIERO MUCHO! 💕
+                    </p>
+                    <p class="text-yellow-700 mt-2">
+                        Gracias por existir y hacer mi vida más bonita.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Firma -->
+            <div class="mt-8 text-right">
+                <p class="cursive text-2xl text-red-500">
+                    Con todo mi amor,
+                </p>
+                <p class="cursive text-3xl text-red-600 font-bold">
+                    Jonathan De La Cruz
+                </p>
+                <p class="text-sm text-gray-400 mt-2">
+                    14 de Febrero, 2026
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let cualidadCount = 3;
+
+        function mostrarSorpresa() {
+            const mensaje = document.getElementById('mensajeSorpresa');
+            mensaje.classList.remove('hidden');
+            
+            // Crear lluvia de corazones
+            for(let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    crearCorazon();
+                }, i * 100);
+            }
+            
+            // Ocultar después de 5 segundos
+            setTimeout(() => {
+                mensaje.classList.add('hidden');
+            }, 5000);
+        }
+
+        function crearCorazon() {
+            const corazon = document.createElement('div');
+            corazon.innerHTML = '❤️';
+            corazon.style.position = 'fixed';
+            corazon.style.left = Math.random() * 100 + 'vw';
+            corazon.style.top = '-20px';
+            corazon.style.fontSize = (Math.random() * 30 + 20) + 'px';
+            corazon.style.animation = 'fall ' + (Math.random() * 3 + 2) + 's linear';
+            corazon.style.zIndex = '9999';
+            
+            document.body.appendChild(corazon);
+            
+            setTimeout(() => {
+                corazon.remove();
+            }, 5000);
+        }
+
+        function cambiarColor() {
+            const colores = [
+                'from-red-100 via-pink-100 to-rose-100',
+                'from-blue-100 via-purple-100 to-pink-100',
+                'from-green-100 via-yellow-100 to-pink-100',
+                'from-purple-100 via-pink-100 to-red-100'
+            ];
+            
+            const colorActual = document.body.className;
+            let nuevoColor;
+            
+            do {
+                nuevoColor = colores[Math.floor(Math.random() * colores.length)];
+            } while (colorActual.includes(nuevoColor));
+            
+            document.body.className = `bg-gradient-to-br ${nuevoColor} min-h-screen flex items-center justify-center p-4`;
+        }
+
+        function agregarCualidad() {
+            const input = document.getElementById('nuevaCualidad');
+            const texto = input.value.trim();
+            
+            if(texto) {
+                cualidadCount++;
+                const lista = document.getElementById('cualidadesList');
+                const nuevaCualidad = document.createElement('li');
+                nuevaCualidad.className = 'flex items-center space-x-2';
+                nuevaCualidad.id = `cualidad${cualidadCount}`;
+                
+                nuevaCualidad.innerHTML = `
+                    <span class="text-red-500">❤️</span>
+                    <span>${texto}</span>
+                    <button onclick="eliminarCualidad(${cualidadCount})" class="ml-auto text-xs bg-red-200 hover:bg-red-300 text-red-700 px-2 py-1 rounded-full transition-colors">
+                        ✕
+                    </button>
+                `;
+                
+                lista.appendChild(nuevaCualidad);
+                input.value = '';
+                
+                // Animación de entrada
+                nuevaCualidad.style.animation = 'fadeIn 0.5s';
+            }
+        }
+
+        function eliminarCualidad(id) {
+            const cualidad = document.getElementById(`cualidad${id}`);
+            if(cualidad) {
+                cualidad.style.animation = 'fadeOut 0.3s';
+                setTimeout(() => {
+                    cualidad.remove();
+                }, 300);
+            }
+        }
+    </script>
+
+    <style>
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+        }
+        
+        .delay-100 {
+            animation-delay: 0.1s;
+        }
+        
+        .delay-200 {
+            animation-delay: 0.2s;
+        }
+    </style>
+</body>
+</html>
